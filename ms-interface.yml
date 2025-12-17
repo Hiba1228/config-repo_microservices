@@ -1,0 +1,23 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: ms-interface
+
+feign:
+  client:
+    config:
+      default:
+        connectTimeout: 5000
+        readTimeout: 5000
+        loggerLevel: basic
+
+jwt:
+  secret: votre-secret-jwt-reservation-super-securise
+  expiration: 86400000
+
+mes-config-ms:
+  paiement-simulation-delay: 2000
+  paiement-success-rate: 95
+  max-reservation-per-client: 5

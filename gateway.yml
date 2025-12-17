@@ -1,0 +1,33 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+          lower-case-service-id: true
+      routes:
+        - id: ms-ressources
+          uri: lb://ms-ressources
+          predicates:
+            - Path=/api/ressources/**
+          filters:
+            - RewritePath=/api/ressources/(?<segment>.*), /${segment}
+
+        - id: ms-reservations
+          uri: lb://ms-reservations
+          predicates:
+            - Path=/api/reservations/**
+          filters:
+            - RewritePath=/api/reservations/(?<segment>.*), /${segment}
+
+        - id: ms-interface
+          uri: lb://ms-interface
+          predicates:
+            - Path=/api/public/**
+          filters:
+            - RewritePath=/api/public/(?<segment>.*), /${segment}
